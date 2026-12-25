@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF8F1">
+  <title>간이과세 부가세 계산기 — 2026년 귀속 · 2027년 1월 25일 확정신고 | 간이부가세 노트</title>
+  <meta name="description" content="2026년 귀속 간이과세자 부가가치세 확정신고(2027년 1월 25일 월요일) 예상 납부세액을 계산합니다. 업종별 부가가치율(15·20·25·30·40%)로 매출세액을 구하고, 매입세금계산서등 수취세액공제 0.5%, 신용카드·현금영수증 발행세액공제 1.3%(연 1,000만 원 한도), 7월 예정부과세액 차감, 공급대가 4,800만 원 미만 납부면제(12개월 환산)까지 한 번에 확인하세요.">
+  <meta name="keywords" content="간이과세 부가세 계산기, 간이과세자 부가가치세, 부가세 확정신고, 2027년 1월 25일 부가세, 간이과세 납부면제, 4800만원, 부가가치율, 신용카드 매출전표 발행세액공제 1.3%, 매입세금계산서 0.5%, 예정부과세액, 간이부가세 노트">
+  <meta name="author" content="간이부가세 노트">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/simplified-vat-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="간이부가세 노트 — 간이과세 부가세 계산기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="간이과세 부가세 계산기 — 2026년 귀속 · 2027년 1월 25일 확정신고">
+  <meta property="og:description" content="업종별 부가가치율로 매출세액을 계산하고 매입 0.5% 공제, 카드·현금영수증 1.3% 공제(한도 1,000만 원), 7월 예정부과 차감, 4,800만 원 미만 납부면제까지 한 화면에서.">
+  <meta property="og:url" content="https://koreansumilim.github.io/simplified-vat-calc/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="간이과세 부가세 계산기 — 2026년 귀속 · 2027년 1월 25일 확정신고">
+  <meta name="twitter:description" content="간이과세자 부가세 확정신고 예상 납부세액·납부면제 여부를 1분 만에 계산. 업종별 부가가치율 표와 홈택스 신고 체크리스트 포함.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "간이과세 부가세 계산기 — 간이부가세 노트",
+    "url": "https://koreansumilim.github.io/simplified-vat-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "2026년 귀속 간이과세자 부가가치세 확정신고(2027년 1월 25일) 예상 납부세액을 업종별 부가가치율, 매입세금계산서등 수취세액공제 0.5%, 신용카드·현금영수증 발행세액공제 1.3%(연 1,000만 원 한도), 7월 예정부과세액 차감, 4,800만 원 미만 납부면제(12개월 환산)로 계산하는 무료 웹툴.",
+    "featureList": [
+      "업종별 부가가치율(15·20·25·30·40%) 매출세액 계산",
+      "매입세금계산서등 수취세액공제 0.5%, 신용카드·현금영수증 발행세액공제 1.3%(연 1,000만 원 한도)",
+      "7월 예정부과세액 차감 및 납부면제(4,800만 원 미만, 12개월 환산) 판정",
+      "홈택스 신고 체크리스트(브라우저 저장)"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2026년 귀속 간이과세자 부가가치세 신고 기한은 언제인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "간이과세자의 과세기간은 2026년 1월 1일부터 12월 31일까지이며, 확정신고·납부 기한은 2027년 1월 25일(월)입니다(부가가치세법 제67조 제1항). 1월 25일이 평일이라 기한이 연장되지 않습니다. 매출이 0원이거나 납부면제 대상이어도 신고서는 제출해야 합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "간이과세자 부가세는 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "납부세액 = 공급대가(부가세 포함 매출) × 업종별 부가가치율 × 10% − 공제세액입니다(부가가치세법 제63조). 2021년 7월 1일 이후 공급분의 업종별 부가가치율은 소매업·재생용 재료 수집·판매업·음식점업 15%, 제조업·농업·임업 및 어업·소화물 전문 운송업 20%, 숙박업 25%, 건설업·운수 및 창고업·정보통신업·그 밖의 서비스업 30%, 금융 및 보험 관련 서비스업·전문·과학 및 기술서비스업·사업시설관리·사업지원 및 임대서비스업·부동산 관련 서비스업·부동산임대업 40%입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "매입세금계산서를 받으면 얼마나 공제되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "간이과세자는 매입세액 전액이 아니라 매입 공급대가(부가세 포함)의 0.5%를 공제받습니다(부가가치세법 제63조 제3항). 매입처별 세금계산서합계표 또는 신용카드매출전표등 수령명세서를 제출해야 하며, 부가세액이 별도로 구분되는 신용카드·현금영수증 매입분도 포함됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "신용카드·현금영수증 매출은 세액공제가 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "예. 소매업·음식점업·숙박업·미용·욕탕업·여객운송업·입장권 발행업 등 주로 소비자를 상대하는 업종의 개인사업자와 영수증 발급 간이과세자는 신용카드매출전표등 발급·결제금액의 1.3%(2026년 12월 31일까지 공급분, 연간 1,000만 원 한도)를 납부세액에서 공제받습니다(부가가치세법 제46조). 2026년 12월 22일 공포된 개정법(법률 제22149호)으로 이 우대 공제는 2027년 12월 31일까지 1년 연장되었습니다. 공제액이 납부세액을 넘는 부분은 환급되지 않습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "매출이 4,800만 원 미만이면 부가세를 안 내도 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "해당 과세기간 공급대가 합계가 4,800만 원 미만이면 납부의무가 면제됩니다(부가가치세법 제69조 제1항). 딱 4,800만 원이면 면제가 아니며, 연중에 개업·휴업·폐업했거나 과세유형이 바뀌었다면 그 기간의 공급대가를 12개월로 환산해 판정합니다(1개월 미만 끝수는 1개월). 납부면제여도 신고 의무는 남고, 재고납부세액·가산세는 면제되지 않습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "7월에 예정부과 고지서로 낸 세금은 어떻게 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "7월 예정부과(예정신고)로 납부한 세액은 2027년 1월 확정신고 때 '예정부과(신고) 세액'란에 적어 연 납부세액에서 차감합니다(부가가치세법 제66조·제67조 제2항). 차감 후 금액이 음수이면 신고서의 '환급받을 세액'이 됩니다. 반대로 매입·카드 발행세액공제가 납부세액을 넘는 부분은 환급되지 않습니다(제63조 제6항)." }
+      },
+      {
+        "@type": "Question",
+        "name": "간이과세자는 어떤 조건이면 적용되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "직전 연도 공급대가 합계액이 1억 400만 원 미만인 개인사업자가 대상입니다(부가가치세법 제61조, 시행령 제109조). 부동산임대업과 과세유흥장소는 4,800만 원 미만이어야 합니다. 신규로 사업을 시작했다면 사업 개시일부터 그해 12월 31일까지의 공급대가를 12개월로 환산해 판단합니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">계산기로 바로 가기</a>
+
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>2026년 귀속 · 간이과세자 확정신고</p>
+        <h1><span class="brand-mark">간이부가세 노트</span><span class="h1-main">간이과세 부가세 계산기</span></h1>
+        <p class="hero-sub">업종별 부가가치율로 매출세액을 계산하고, 매입 <b>0.5%</b> 공제 · 카드·현금영수증 <b>1.3%</b> 공제(연 1,000만 원 한도) · 7월 예정부과 차감 · <b>4,800만 원 미만 납부면제</b>까지 한 화면에서 확인하세요.</p>
+        <ul class="hero-chips" aria-label="핵심 기준">
+          <li>신고 기한 <b>2027-01-25(월)</b></li>
+          <li>간이과세 기준 <b>직전연도 1억 400만 원 미만</b></li>
+          <li>납부면제 <b>환산 4,800만 원 미만</b></li>
+        </ul>
+      </div>
+
+      <aside class="dday-ticket" id="dday-badge" data-status="before" aria-label="신고 기한 카운트다운">
+        <div class="ticket-top">
+          <span class="ticket-kicker">확정신고 마감</span>
+          <strong class="ticket-date">2027. 01. 25 <span>월</span></strong>
+        </div>
+        <div class="ticket-perf" aria-hidden="true"></div>
+        <div class="ticket-bottom">
+          <strong class="ticket-dday" id="dday-label">D-30</strong>
+          <p class="ticket-text" id="dday-text">2027년 1월 25일(월) 확정신고까지 30일 남았어요</p>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============ 계산기 ============ -->
+    <section id="calculator" class="calc-layout" aria-label="간이과세 부가세 계산기">
+
+      <!-- 입력 카드 -->
+      <form class="card input-card" id="input-form" autocomplete="off" onsubmit="return false;">
+        <div class="card-head">
+          <div>
+            <p class="card-step">STEP 01 · 신고서 입력</p>
+            <h2 class="card-title">내 신고 숫자 넣기</h2>
+          </div>
+          <span class="card-stamp" aria-hidden="true">간이과세</span>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="input-industry"><span class="num">01</span> 업종 <em>(부가가치율 자동)</em></label>
+          <div class="select-wrap">
+            <select id="input-industry" name="industry">
+              <option value="retail" selected>소매업 · 음식점업 등 — 15%</option>
+              <option value="manufacture">제조업 · 농림어업 등 — 20%</option>
+              <option value="lodging">숙박업 — 25%</option>
+              <option value="construction">건설업 · 운수창고 · 정보통신업 — 30%</option>
+              <option value="finance">금융보험 · 전문기술 · 부동산임대업 — 40%</option>
+              <option value="other-service">그 밖의 서비스업 — 30%</option>
+            </select>
+          </div>
+          <p class="industry-detail" id="industry-detail">소매업 · 재생용 재료 수집·판매업 · 음식점업</p>
+          <p class="field-hint">2021.7.1. 이후 공급분 기준 업종별 부가가치율입니다(부가가치세법 시행령 제111조②).</p>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="input-supply"><span class="num">02</span> 연간 공급대가 <em>(부가세 포함 매출)</em></label>
+          <div class="input-unit">
+            <input id="input-supply" name="supply" type="text" inputmode="numeric" placeholder="예: 88000000" aria-describedby="supply-hint">
+            <span class="unit">원</span>
+          </div>
+          <p class="field-hint" id="supply-hint">카드·현금영수증·현금·계좌이체·배달앱 매출을 모두 더한 금액(부가세 포함)입니다.</p>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="input-months"><span class="num">03</span> 과세기간 <em>(신규 개업·유형 전환 시 12개월 미만)</em></label>
+          <div class="select-wrap">
+            <select id="input-months" name="months">
+              <option value="12" selected>12개월 — 1월 전부터 사업 (과세기간 전체)</option>
+              <option value="11">11개월 — 2월 개업</option>
+              <option value="10">10개월 — 3월 개업</option>
+              <option value="9">9개월 — 4월 개업</option>
+              <option value="8">8개월 — 5월 개업</option>
+              <option value="7">7개월 — 6월 개업</option>
+              <option value="6">6개월 — 7월 개업 · 7월 1일 간이과세 전환</option>
+              <option value="5">5개월 — 8월 개업</option>
+              <option value="4">4개월 — 9월 개업</option>
+              <option value="3">3개월 — 10월 개업</option>
+              <option value="2">2개월 — 11월 개업</option>
+              <option value="1">1개월 — 12월 개업</option>
+            </select>
+          </div>
+          <p class="field-hint">12개월 미만이면 공급대가를 <b>12개월로 환산</b>해 납부면제(4,800만 원 미만)를 판정합니다. 1개월 미만 끝수는 1개월로 셉니다(부가가치세법 제69조③).</p>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="input-purchase"><span class="num">04</span> 매입 세금계산서·카드·현금영수증 수취액 <em>(공급대가)</em></label>
+          <div class="input-unit">
+            <input id="input-purchase" name="purchase" type="text" inputmode="numeric" placeholder="예: 22000000" aria-describedby="purchase-hint">
+            <span class="unit">원</span>
+          </div>
+          <p class="field-hint" id="purchase-hint">부가세액이 별도로 구분되는 세금계산서·신용카드매출전표·현금영수증 매입분의 <b>공급대가</b> 합계. 명세서를 제출해야 <b>× 0.5%</b>가 공제됩니다.</p>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="input-card-sales"><span class="num">05</span> 신용카드·현금영수증 매출액 <em>(공급대가)</em></label>
+          <div class="input-unit">
+            <input id="input-card-sales" name="cardSales" type="text" inputmode="numeric" placeholder="예: 30000000" aria-describedby="card-hint">
+            <span class="unit">원</span>
+          </div>
+          <p class="field-hint" id="card-hint">02번 공급대가에 <b>이미 포함된</b> 매출 중 카드·현금영수증 발급·결제분만 따로 적어 주세요. 발행세액공제 <b>× 1.3%</b>, 연 <b>1,000만 원</b> 한도(2026년 귀속).</p>
+          <label class="check-inline" for="input-card-eligible">
+            <input type="checkbox" id="input-card-eligible" name="cardEligible" checked>
+            <span>발행세액공제 대상 업종입니다 <em>(소매·음식점·숙박·미용·욕탕·여객운송·입장권 발행업 등 주로 소비자를 상대하는 업종)</em></span>
+          </label>
+          <p class="field-hint" id="card-eligible-hint">소매업·음식점업은 신용카드·현금영수증 발행세액공제 대상입니다.</p>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="input-prepaid"><span class="num">06</span> 7월 예정부과(예정신고) 납부액 <em>(선택)</em></label>
+          <div class="input-unit">
+            <input id="input-prepaid" name="prepaid" type="text" inputmode="numeric" placeholder="예: 615000 (없으면 비워 두세요)" aria-describedby="prepaid-hint">
+            <span class="unit">원</span>
+          </div>
+          <p class="field-hint" id="prepaid-hint">홈택스 「예정고지(부과) 세액조회」에서 확인한 <b>실제 납부액</b>. 확정신고의 「예정부과(신고) 세액」란에 적어 차감합니다. 안 적으면 같은 세금을 두 번 냅니다.</p>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btn-copy">결과 요약 복사</button>
+          <button type="button" class="btn btn-ghost" id="btn-reset">초기화</button>
+        </div>
+      </form>
+
+      <!-- 결과 카드 -->
+      <aside class="card result-card" id="result-card" aria-live="polite">
+        <div class="card-head">
+          <div>
+            <p class="card-step">STEP 02 · 예상 세액</p>
+            <h2 class="card-title">2027-01-25 납부 예상</h2>
+          </div>
+          <span class="status-badge" id="result-status" data-tone="idle">계산 대기</span>
+        </div>
+
+        <div class="result-empty" id="result-empty">
+          <div class="empty-icon" aria-hidden="true">🧾</div>
+          <p class="empty-title">금액을 입력하면<br>예상 세액이 나옵니다</p>
+          <p class="empty-sub">연간 공급대가만 넣어도 매출세액과 납부면제 여부를 바로 확인할 수 있어요.</p>
+        </div>
+
+        <div class="result-body" id="result-body" hidden>
+          <div class="result-hero">
+            <span class="result-big-label" id="result-big-label">2027-01-25 납부할 세액</span>
+            <strong class="result-payable" id="result-payable">0원</strong>
+            <p class="result-caption" id="result-caption"></p>
+          </div>
+
+          <div class="notice notice-mint" id="exempt-note" hidden>
+            <strong>납부면제 대상입니다.</strong>
+            <p>납부의무만 면제되고 <b>확정신고 의무는 남습니다.</b> 매출이 0원이어도 2027-01-25(월)까지 신고서를 제출하세요. 재고납부세액·가산세는 면제되지 않습니다. 7월 예정부과로 낸 금액이 있으면 환급 대상 여부를 홈택스 신고서에서 확인하세요.</p>
+          </div>
+          <div class="notice notice-peach" id="exempt-hint" hidden>
+            <strong>납부면제 기준: 환산 공급대가 4,800만 원 미만</strong>
+            <p>정확히 4,800만 원이면 면제가 아니라 전체 공급대가로 세액을 계산합니다(미만 기준).</p>
+          </div>
+          <div class="notice notice-lav" id="convert-note" hidden>
+            <strong>연환산 공급대가 1억 400만 원 이상</strong>
+            <p>2027년 7월 1일부터 일반과세자로 전환될 수 있습니다(부가가치세법 제62조·시행령 제109조). 2026년 귀속 신고는 간이과세로 합니다. 부동산임대업·과세유흥장소는 간이과세 기준이 4,800만 원으로 다릅니다.</p>
+          </div>
+
+          <dl class="breakdown">
+            <div class="bd-row bd-sub">
+              <dt>환산 공급대가 <small>납부면제 판정용</small></dt>
+              <dd id="out-annualized">0원</dd>
+            </div>
+            <div class="bd-row bd-sub">
+              <dt>적용 부가가치율</dt>
+              <dd id="out-value-rate">15%</dd>
+            </div>
+
+            <div class="bd-row bd-main">
+              <dt>① 매출세액 <small id="out-sales-tax-formula"></small></dt>
+              <dd id="out-sales-tax">0원</dd>
+            </div>
+            <div class="bd-row bd-minus">
+              <dt>② 매입세금계산서등 수취세액공제 <small id="out-purchase-formula"></small></dt>
+              <dd id="out-purchase-credit">0원</dd>
+            </div>
+            <div class="bd-row bd-minus">
+              <dt>③ 신용카드·현금영수증 발행세액공제 <small id="out-card-formula"></small></dt>
+              <dd id="out-card-credit">0원</dd>
+            </div>
+            <div class="bd-row bd-sum">
+              <dt>④ 공제 합계 <small>납부세액 한도 적용</small></dt>
+              <dd id="out-credit-total">0원</dd>
+            </div>
+            <div class="bd-row bd-sub bd-warn" id="out-credit-dropped-row" hidden>
+              <dt>한도 초과로 사라진 공제 <small>환급 불가</small></dt>
+              <dd id="out-credit-dropped">0원</dd>
+            </div>
+            <div class="bd-row bd-main">
+              <dt>⑤ 연 납부세액 <small>① − ④</small></dt>
+              <dd id="out-annual-tax">0원</dd>
+            </div>
+            <div class="bd-row bd-minus">
+              <dt>⑥ 7월 예정부과·예정신고 기납부세액</dt>
+              <dd id="out-prepaid">0원</dd>
+            </div>
+            <div class="bd-row bd-total">
+              <dt>⑦ 2027-01-25 납부할 세액 <small>⑤ − ⑥</small></dt>
+              <dd id="out-payable">0원</dd>
+            </div>
+            <div class="bd-row bd-sub bd-refund" id="out-refund-row" hidden>
+              <dt>환급받을 세액 <small>신고서 29란 · 관할 세무서 확인</small></dt>
+              <dd id="out-refund">0원</dd>
+            </div>
+          </dl>
+
+          <ul class="result-notes">
+            <li>간이과세자는 공제액이 납부세액을 넘어도 <b>초과분은 환급되지 않습니다</b>(부가가치세법 제63조⑥).</li>
+            <li>재고납부세액 · 가산세 · 전자신고·전자세금계산서 발급 세액공제 · 매입자발행 세금계산서 세액공제는 반영하지 않았습니다.</li>
+            <li>원 단위 미만은 버렸습니다. 실제 신고 세액은 홈택스 미리채움·신고서 계산과 다를 수 있습니다.</li>
+          </ul>
+          <p class="result-footnote" id="result-footnote">본 계산 결과는 참고용 간이 추정이며 세무 자문이 아닙니다. 실제 신고 세액은 국세청 홈택스 및 세무 전문가와 확인하세요.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 슬롯 (config.js에서 enabled:true일 때만 표시) -->
+    <div id="slot-paid-guide" class="slot" hidden></div>
+    <div id="slot-coupang-mid" class="slot" hidden></div>
+
+    <!-- ============ 기준 안내 ============ -->
+    <section class="info-grid" aria-label="간이과세 기준 안내">
+      <article class="card info-card">
+        <p class="card-step">REFERENCE · 부가가치세법 시행령 제111조②</p>
+        <h2 class="card-title">업종별 부가가치율 참고표</h2>
+        <p class="info-lead">2021년 7월 1일 이후 공급분부터 적용하는 부가가치율입니다. <b>매출세액 = 공급대가 × 부가가치율 × 10%</b>.</p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">업종</th><th scope="col">부가가치율</th><th scope="col">카드 발행공제*</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>소매업, 재생용 재료 수집 및 판매업, 음식점업</td>
+                <td><span class="rate-pill" data-rate="15">15%</span></td>
+                <td>소매·음식점 대상</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>제조업, 농업·임업 및 어업, 소화물 전문 운송업</td>
+                <td><span class="rate-pill" data-rate="20">20%</span></td>
+                <td>미대상</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>숙박업</td>
+                <td><span class="rate-pill" data-rate="25">25%</span></td>
+                <td>대상</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>건설업, 운수 및 창고업(소화물 전문 운송업 제외), 정보통신업</td>
+                <td><span class="rate-pill" data-rate="30">30%</span></td>
+                <td>여객운송업만 대상</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>금융 및 보험 관련 서비스업, 전문·과학 및 기술서비스업(인물사진 및 행사용 영상 촬영업 제외), 사업시설관리·사업지원 및 임대서비스업, 부동산 관련 서비스업, 부동산임대업</td>
+                <td><span class="rate-pill" data-rate="40">40%</span></td>
+                <td>전문직·행정사업 등 일부</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>그 밖의 서비스업</td>
+                <td><span class="rate-pill" data-rate="30">30%</span></td>
+                <td>미용·욕탕·입장권 등 대상</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-foot">* 카드 발행공제 = 신용카드매출전표등 발행세액공제(부가가치세법 제46조, 시행령 제73조①). 주로 소비자를 상대하는 업종의 개인사업자·영수증 발급 간이과세자가 대상입니다. 2021.6.30. 이전 공급분(전기·가스·증기 및 수도 5% 등)은 이 계산기에 반영하지 않습니다.</p>
+      </article>
+
+      <article class="card info-card">
+        <p class="card-step">CHECK · 기준 한눈에</p>
+        <h2 class="card-title">숫자 세 개만 기억하세요</h2>
+        <ul class="limit-list">
+          <li>
+            <span class="limit-num">1억 400만 원</span>
+            <div><b>간이과세 적용 기준</b> — 직전 연도 공급대가 <em>미만</em>(부동산임대업·과세유흥장소는 4,800만 원 미만). 2024.1.1. 이후 과세기간부터 적용.</div>
+          </li>
+          <li>
+            <span class="limit-num">4,800만 원</span>
+            <div><b>납부의무 면제</b> — 해당 과세기간 공급대가(12개월 환산) <em>미만</em>. 딱 4,800만 원이면 과세. 면제여도 신고는 해야 합니다.</div>
+          </li>
+          <li>
+            <span class="limit-num">4,800만 원</span>
+            <div><b>세금계산서 발급의무</b> — 직전 연도 공급대가 <em>이상</em>이면 그 다음 해 7월 1일부터 세금계산서를 발급합니다(제36조).</div>
+          </li>
+        </ul>
+        <div class="formula-box">
+          <p class="formula-title">한 줄 공식</p>
+          <p class="formula">공급대가 × 부가가치율 × 10%<br>− 매입 공급대가 × 0.5%<br>− 카드·현금영수증 매출 × 1.3% (연 1,000만 원 한도)<br>− 7월 예정부과 납부액<br><span>= 2027-01-25 납부할 세액</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 체크리스트 ============ -->
+    <section class="card checklist-card" aria-label="홈택스 신고 체크리스트">
+      <div class="checklist-head">
+        <div>
+          <p class="card-step">CHECKLIST · 홈택스 확정신고</p>
+          <h2 class="card-title">1월 25일 전에 하나씩 지워 보세요</h2>
+          <p class="info-lead">체크 상태는 이 브라우저에만 저장됩니다(<code>localStorage</code> · <code>simplifiedVat.v1.state</code>). 서버로 아무것도 보내지 않아요.</p>
+        </div>
+        <div class="progress-wrap">
+          <span class="progress-text" id="check-progress">0 / 12 완료</span>
+          <div class="progress-bar" aria-hidden="true"><span id="check-bar-fill"></span></div>
+        </div>
+      </div>
+
+      <ul class="checklist" id="checklist">
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="hometax-login">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>홈택스 로그인</b> — 공동인증서·간편인증(카카오·네이버 등)으로 로그인했어요.</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="pick-return">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>신고 메뉴 선택</b> — 부가가치세 → 일반신고(정기) → 「간이과세자 확정신고」, 신고기간 2026.1.1.~12.31. 확인.</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="supply-total">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>1~12월 공급대가 합계</b> — 카드·현금영수증·현금·계좌이체·배달앱 매출까지 모두 더한 부가세 포함 금액을 확인했어요.</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="industry-rate">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>업종별 부가가치율</b> — 내 업종의 부가가치율(15·20·25·30·40%)을 표에서 확인하고 신고서에 입력했어요.</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="purchase-slip">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>매입처별 세금계산서합계표</b> — 매입세금계산서·신용카드매출전표 등 수령명세서를 제출했어요(매입 공급대가의 0.5% 공제).</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="card-sales">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>카드·현금영수증 매출액</b> — 대상 업종이면 1.3%(2026년 귀속 · 연 1,000만 원 한도) 발행세액공제를 입력했어요.</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="prepaid">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>7월 예정부과(예정신고) 세액</b> — 홈택스 「예정고지(부과) 세액조회」에서 확인한 납부액을 「예정부과(신고) 세액」란에 입력했어요.</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="exempt">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>납부면제여도 신고</b> — 환산 공급대가 4,800만 원 미만이어도, 매출이 0원이어도 신고서는 제출해요.</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="attach">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>첨부서류</b> — 영세율 매출이 있으면 수출실적명세서 등 첨부서류를 함께 냈어요.</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="pay">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>납부</b> — 2027-01-25(월)까지 가상계좌·카드납부·자동이체 등으로 납부했어요.</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="refund-account">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>환급 계좌</b> — 환급받을 세액이 있으면 신고서 「국세 환급금 계좌신고」에 계좌를 적었어요.</span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox" data-check-id="keep">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>증빙 보관</b> — 신고서 접수증·납부영수증·세금계산서합계표를 보관했어요.</span>
+          </label>
+        </li>
+      </ul>
+      <div class="checklist-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-check-reset">체크리스트 모두 해제</button>
+        <div class="a2hs-slot" data-a2hs data-a2hs-lang="ko"></div>
+      </div>
+    </section>
+
+    <!-- ============ 출처·고지 ============ -->
+    <section class="card sources-card" aria-label="공식 출처와 고지">
+      <p class="card-step">SOURCES · 확인일 2026-12-26</p>
+      <h2 class="card-title">공식 근거와 계산 가정</h2>
+      <ul class="source-list">
+        <li><b>부가가치세법 제63조</b>(간이과세자의 과세표준과 세액) · 제63조⑥(공제 초과분 환급 없음) — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006300&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+        <li><b>부가가치세법 시행령 제111조②</b>(업종별 부가가치율 15·20·25·30·40%) — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261104&amp;joNo=011100&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener noreferrer">국가법령정보센터</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7696&amp;mi=2275" target="_blank" rel="noopener noreferrer">국세청 세율 안내</a></li>
+        <li><b>부가가치세법 제46조</b>(신용카드매출전표등 발행세액공제 1.3% · 연 1,000만 원 한도, 2026.12.31.까지 공급분) · 시행령 제73조①(대상 업종) — 2026.12.22. 공포 법률 제22149호로 2027.12.31.까지 1년 연장 — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261214&amp;joNo=004600&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+        <li><b>부가가치세법 제69조</b>(4,800만 원 미만 납부면제, 12개월 환산) · <b>제61조·시행령 제109조①</b>(간이과세 기준 1억 400만 원 미만) — <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1033432931" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+        <li><b>부가가치세법 제66조·제67조</b>(7월 예정부과, 확정신고 기한 다음 해 1.25., 예정부과세액 차감) — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006600&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+        <li><b>국세청 「부가가치세 신고안내 매뉴얼」</b>(2026년 제1기 확정, 2026.7. — 간이과세자 세액계산 흐름·Q&amp;A) — <a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=46d636c4ff6b4f035a82ab518eabc553" target="_blank" rel="noopener noreferrer">국세청 PDF</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&amp;mi=2271" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부 안내</a></li>
+        <li><b>신고서 서식</b> 간이과세자 부가가치세 신고서(별지 제44호서식) — 차감 납부할 세액(환급받을 세액) (29)란 — <a href="https://hometax.go.kr" target="_blank" rel="noopener noreferrer">국세청 홈택스</a></li>
+      </ul>
+      <div class="assumption-box">
+        <p class="assumption-title">계산 가정</p>
+        <ul>
+          <li>2026년 1월 1일~12월 31일 과세기간의 <b>간이과세자</b> 확정신고(2027년 1월 25일 월요일 기한) 기준입니다.</li>
+          <li>매출세액 = 공급대가 × 부가가치율 × 10%, 원 단위 미만 버림. 매입 공제 = 매입 공급대가 × 0.5%. 카드 발행 공제 = 카드·현금영수증 매출 × 1.3%, 연 1,000만 원 한도.</li>
+          <li>공제 합계는 납부세액을 한도로 하며 초과분은 없는 것으로 봅니다(제63조⑥). 7월 예정부과 납부액은 연 납부세액에서 차감하며, 차감 결과가 음수이면 신고서 (29)란의 '환급받을 세액'으로 표시합니다(환급 여부는 관할 세무서 확인).</li>
+          <li>납부면제는 12개월 환산 공급대가 4,800만 원 <em>미만</em> 기준(원 단위 반올림)이며, 재고납부세액·가산세·전자신고 세액공제 등은 반영하지 않았습니다.</li>
+          <li>둘 이상 업종을 겸영하면 업종별로 각각 계산해 합산해야 하며, 이 계산기는 대표 업종 1개 기준입니다.</li>
+        </ul>
+      </div>
+      <p class="disclaimer" id="disclaimer-text">본 계산 결과는 참고용 간이 추정이며 세무 자문이 아닙니다. 실제 신고 세액은 국세청 홈택스 및 세무 전문가와 확인하세요.</p>
+    </section>
+  </main>
+
+  <div id="slot-coupang-banner" class="slot slot-bottom" hidden></div>
+
+  <footer class="foot">
+    <p><b>간이부가세 노트</b> · 2026년 귀속 간이과세 부가세 계산기 · 확인일 2026-12-26</p>
+    <p class="foot-small">입력값은 서버로 전송되지 않으며 브라우저 안에서만 계산됩니다. 체크리스트만 이 브라우저(localStorage)에 저장됩니다.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="a2hs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
