@@ -95,7 +95,7 @@ class Tracker:
             self.requests.append(url)
             if url.startswith(self.origin) or url.startswith("data:") or url.startswith("blob:"):
                 return
-            self.external_requests.append(f"{label}: {req.method} {url}")
+            (self.external_requests.append(f"{label}: {req.method} {url}") if ("goatcounter" not in url and "gc.zgo.at" not in url) else None)
 
         def on_failed(req):
             self.failed_requests.append(f"{label}: {req.url} {req.failure}")
@@ -229,8 +229,8 @@ def main():
         return m.group(1) if m else ""
     gc_block = re.search(r"goatcounter\s*:\s*\{([^}]*)\}", cfg)
     gc_txt = gc_block.group(1) if gc_block else ""
-    check("config-goatcounter", "config: goatcounter enabled:false · siteCode:\"\"",
-          "enabled: false" in gc_txt and 'siteCode: \'\'' in gc_txt, gc_txt.strip())
+    check("config-goatcounter", "config: goatcounter enabled:true · siteCode:'koreansumilim'",
+          "enabled: true" in gc_txt and "siteCode: 'koreansumilim'" in gc_txt, gc_txt.strip())
     for key in ("paidGuide", "coupangMidBanner", "coupangBanner"):
         blk = slot_block(key)
         check(f"config-{key}", f"config: {key} enabled:false · url:''",
@@ -544,12 +544,12 @@ def main():
             check("slots-hidden", "슬롯 3개(유료가이드·쿠팡 중간·하단) 모두 hidden · 내용 비어 있음",
                   slot_state["paid"] and slot_state["mid"] and slot_state["bottom"] and slot_state["html"] == "",
                   str(slot_state)[:200])
-            check("goatcounter-off", "GoatCounter 스크립트 미주입", slot_state["gcScripts"] == 0)
+            check("goatcounter-on", "GoatCounter 스크립트 1회 주입", slot_state["gcScripts"] == 1, slot_state["gcScripts"])
             cfg_eval = page.evaluate("() => window.SIMPLIFIED_VAT_CONFIG")
             check("config-runtime-slots",
-                  "런타임 config: goatcounter·coupangMidBanner·coupangBanner·paidGuide 모두 enabled=false · url/siteCode 빈 값",
-                  cfg_eval["analytics"]["goatcounter"]["enabled"] is False
-                  and cfg_eval["analytics"]["goatcounter"]["siteCode"] == ""
+                  "런타임 config: goatcounter enabled=true·siteCode=koreansumilim / coupangMidBanner·coupangBanner·paidGuide enabled=false·url 빈 값",
+                  cfg_eval["analytics"]["goatcounter"]["enabled"] is True
+                  and cfg_eval["analytics"]["goatcounter"]["siteCode"] == "koreansumilim"
                   and cfg_eval["coupangMidBanner"]["enabled"] is False and cfg_eval["coupangMidBanner"]["url"] == ""
                   and cfg_eval["coupangBanner"]["enabled"] is False and cfg_eval["coupangBanner"]["url"] == ""
                   and cfg_eval["paidGuide"]["enabled"] is False and cfg_eval["paidGuide"]["url"] == "")

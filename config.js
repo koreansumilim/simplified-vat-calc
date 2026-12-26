@@ -4,8 +4,8 @@
    이 파일만 수정하면 사이트에 바로 반영됩니다. (빌드 과정 없음)
 
    1) siteUrl — 배포 주소 (canonical · og:url 등)
-   2) analytics.goatcounter — 방문자 통계 슬롯. 2026-12-26 로컬 제작 시점에는
-      대표님 승인 전이므로 enabled:false · siteCode:"" (외부 요청 0건)
+   2) analytics.goatcounter — 방문자 통계 슬롯 (GoatCounter, 쿠키리스·비공개)
+      · 2026-12-26 대표님 승인("게시")으로 enabled:true · siteCode:'koreansumilim'
    3) coupangMidBanner — 입력 카드 아래 '에디터 추천 팁' 카드 슬롯 (enabled:false)
    4) coupangBanner — 페이지 하단 배너 슬롯 (enabled:false)
    5) paidGuide — 유료 가이드/전자책 슬롯 (enabled:false · url:"" — 미확정 상품
@@ -23,9 +23,9 @@ window.SIMPLIFIED_VAT_CONFIG = {
   /* 배포 주소 (원격 푸시·배포는 별도 승인 후) */
   siteUrl: 'https://koreansumilim.github.io/simplified-vat-calc/',
 
-  /* 방문자 통계 — 임의 활성화 금지. 활성화 시에만 스크립트를 넣습니다. */
+  /* 방문자 통계 — 2026-12-26 대표님 승인("게시")으로 활성화 (GoatCounter, 쿠키리스·비공개) */
   analytics: {
-    goatcounter: { enabled: false, siteCode: '' }
+    goatcounter: { enabled: true, siteCode: 'koreansumilim' }
   },
 
   /* 쿠팡 파트너스 중간 추천 카드 슬롯 — 링크 발급·대표님 승인 전이므로 비활성 */
