@@ -203,12 +203,17 @@ def main():
           f"res={len(off_res)} css={len(off_css)} font={len(off_font)}")
     ext_links = sorted(set(u for u in re.findall(r'href="(https?://[^"]+)"', html)
                        if not u.startswith("https://koreansumilim.github.io/simplified-vat-calc/")))
-    allowed_hosts = ("https://www.law.go.kr/", "https://www.nts.go.kr/", "https://hometax.go.kr")
+    allowed_hosts = ("https://www.law.go.kr/", "https://www.nts.go.kr/", "https://hometax.go.kr",
+                     "https://koreansumilim.github.io/ai-income-finder/")
     bad_links = [u for u in ext_links if not u.startswith(allowed_hosts)]
     check("static-official-links", "외부 링크는 공식 출처(law.go.kr·nts.go.kr·hometax)만", not bad_links, f"links={len(ext_links)}")
     check("static-source-count", "공식 출처 링크 6개 이상", len(ext_links) >= 6, len(ext_links))
     check("static-noreferrer", "외부 출처 링크 target=_blank · rel=noopener", html.count('rel="noopener noreferrer"') >= 6)
     check("static-disclaimer-class", "고지문이 화면에 노출되는 요소(#disclaimer-text)", 'id="disclaimer-text"' in html)
+    check("static-ai-banner", "AI 부수익 진단기 배너 + GoatCounter 클릭 이벤트(cta:ai-income-finder-from-simplified-vat-calc)",
+          'id="ai-kit-banner"' in html
+          and 'data-goatcounter-click="cta:ai-income-finder-from-simplified-vat-calc"' in html
+          and 'href="https://koreansumilim.github.io/ai-income-finder/"' in html)
 
     check("static-manifest", "manifest 필수 필드(name·start_url·display·icons 192/512)",
           manifest.get("display") == "standalone" and manifest.get("start_url") == "./"
