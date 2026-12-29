@@ -335,8 +335,8 @@
   function renderSlots() {
     var slots = [
       { key: 'paidGuide', sel: '#slot-paid-guide' },
-      { key: 'coupangMidBanner', sel: '#slot-coupang-mid' },
-      { key: 'coupangBanner', sel: '#slot-coupang-banner' }
+      { key: 'coupangMidBanner', sel: '#slot-coupang-mid', event: 'coupang:simplified-vat-calc-mid' },
+      { key: 'coupangBanner', sel: '#slot-coupang-banner', event: 'coupang:simplified-vat-calc-bottom' }
     ];
     slots.forEach(function (s) {
       var host = $(s.sel);
@@ -348,7 +348,7 @@
       var isCoupang = s.key !== 'paidGuide';
       var badge = c.badge || (isCoupang ? '쿠팡 파트너스' : '');
       var html = '';
-      html += '<a class="slot-card" href="' + esc(c.url) + '" target="_blank" rel="noopener ' + (isCoupang ? 'sponsored' : 'nofollow') + '" ' + OWNER_MARK + '>';
+      html += '<a class="slot-card" href="' + esc(c.url) + '" target="_blank" rel="noopener ' + (isCoupang ? 'sponsored' : 'nofollow') + '" ' + OWNER_MARK + (s.event ? ' data-goatcounter-click="' + esc(s.event) + '"' : '') + '>';
       if (badge) html += '<span class="slot-badge">' + esc(badge) + '</span>';
       if (c.kicker) html += '<span class="slot-kicker">' + esc(c.kicker) + '</span>';
       if (c.title) html += '<strong class="slot-title">' + esc(c.title) + '</strong>';
@@ -360,6 +360,8 @@
       if (c.note) html += '<p class="slot-note">' + esc(c.note) + '</p>';
       host.innerHTML = html;
     });
+    // 동적 슬롯 재렌더 후 GoatCounter 클릭 이벤트 재바인딩
+    if (window.goatcounter && typeof window.goatcounter.bind_events === 'function') window.goatcounter.bind_events();
   }
 
   /* ---------- Analytics (goatcounter) — enabled:true일 때만 ---------- */

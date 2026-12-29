@@ -28,26 +28,28 @@ window.SIMPLIFIED_VAT_CONFIG = {
     goatcounter: { enabled: true, siteCode: 'koreansumilim' }
   },
 
-  /* 쿠팡 파트너스 중간 추천 카드 슬롯 — 링크 발급·대표님 승인 전이므로 비활성 */
+  /* 쿠팡 파트너스 중간 추천 카드 슬롯 — 2026-12-29 1팀 단축 링크 연결 완료(?subid=webtool)
+     · 마다꾸미 A6 지폐 보관함 통장·영수증 정리 12칸 아코디언 파일, 그린 (productId 8322777483 · 9,190원 · 상품평 62) */
   coupangMidBanner: {
-    enabled: false,
-    kicker: '',
-    title: '',
-    description: '',
-    ctaLabel: '',
-    url: '',
+    enabled: true,
+    kicker: '💡 신고 준비하며 같이 쓰는 것',
+    title: '영수증·증빙은 한곳에 꽂아 두면 1월 신고 때 찾기 쉬워요',
+    description: '마다꾸미 A6 지폐 보관함 통장·영수증 정리 12칸 아코디언 파일 (그린) — 9,190원 · 상품평 62. 통장과 영수증을 칸별로 나눠 꽂아 두기 좋은 증빙 보관함이에요.',
+    ctaLabel: '영수증 보관함 살펴보기',
+    url: 'https://link.coupang.com/a/jRMn8UjlVA?subid=webtool',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   },
 
-  /* 쿠팡 파트너스 하단 배너 슬롯 — 비활성 */
+  /* 쿠팡 파트너스 하단 배너 슬롯 — 2026-12-29 연결
+     · 미소로운 13칸 사무용 영수증 정리 아코디언, B6 핑크 2개 (productId 8837650960 · 5,480원 · 상품평 118) */
   coupangBanner: {
-    enabled: false,
+    enabled: true,
     badge: '쿠팡 파트너스',
-    title: '',
-    description: '',
+    title: '영수증이 많아졌다면, 칸이 더 많은 정리함이 편해요',
+    description: '미소로운 13칸 사무용 영수증 정리 아코디언 (B6, 핑크, 2개) — 5,480원 · 상품평 118. 사무용품 영수증처럼 매달 쌓이는 증빙을 월별로 나눠 정리하기 좋아요.',
     imageUrl: '',
-    ctaLabel: '',
-    url: '',
+    ctaLabel: '영수증 정리함 보기',
+    url: 'https://link.coupang.com/a/jRMpXiOvx6?subid=webtool',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   },
 

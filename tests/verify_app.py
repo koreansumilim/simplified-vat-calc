@@ -27,6 +27,7 @@ ROOT = os.path.dirname(HERE)
 REPORT_PATH = os.path.join(HERE, "report.json")
 SHARED_A2HS = "/workspace/projects/shared/a2hs.js"
 DISCLAIMER = "본 계산 결과는 참고용 간이 추정이며 세무 자문이 아닙니다. 실제 신고 세액은 국세청 홈택스 및 세무 전문가와 확인하세요."
+COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 STORAGE_KEY = "simplifiedVat.v1.state"
 DUE = "2027-01-25"
 NEXT_DUE = "2028-01-25"
@@ -236,10 +237,15 @@ def main():
     gc_txt = gc_block.group(1) if gc_block else ""
     check("config-goatcounter", "config: goatcounter enabled:true · siteCode:'koreansumilim'",
           "enabled: true" in gc_txt and "siteCode: 'koreansumilim'" in gc_txt, gc_txt.strip())
-    for key in ("paidGuide", "coupangMidBanner", "coupangBanner"):
+    for key in ("paidGuide",):
         blk = slot_block(key)
         check(f"config-{key}", f"config: {key} enabled:false · url:''",
               "enabled: false" in blk and re.search(r"url:\s*''", blk) is not None)
+    for key, url in (("coupangMidBanner", "https://link.coupang.com/a/jRMn8UjlVA?subid=webtool"),
+                     ("coupangBanner", "https://link.coupang.com/a/jRMpXiOvx6?subid=webtool")):
+        blk = slot_block(key)
+        check(f"config-{key}", f"config: {key} enabled:true · ?subid=webtool · 대가성 문구",
+              "enabled: true" in blk and f"url: '{url}'" in blk and COUPANG_DISCLOSURE in blk)
     check("config-no-gc-script", "index.html에 GoatCounter 스크립트 없음",
           "gc.zgo.at" not in html and "goatcounter.com/count" not in html)
     check("static-hometax-checklist-12", "홈택스 체크리스트 12항목",
@@ -536,27 +542,39 @@ def main():
             check("localstorage-corrupt", "깨진 저장값 → 오류 없이 빈 체크리스트로 복구",
                   page.inner_text("#check-progress").strip() == "0 / 12 완료")
 
-            # ---------- 슬롯 비활성 ----------
+            # ---------- 슬롯: 유료가이드 꺼짐 · 쿠팡 2슬롯 활성(2026-12-29) ----------
             slot_state = page.evaluate(
                 """() => ({
                     paid: document.querySelector('#slot-paid-guide').hidden,
+                    paidHtml: document.querySelector('#slot-paid-guide').innerHTML,
                     mid: document.querySelector('#slot-coupang-mid').hidden,
                     bottom: document.querySelector('#slot-coupang-banner').hidden,
-                    html: document.querySelector('#slot-paid-guide').innerHTML + document.querySelector('#slot-coupang-mid').innerHTML + document.querySelector('#slot-coupang-banner').innerHTML,
                     gcScripts: Array.from(document.scripts).filter(s => /goatcounter|gc\\.zgo\\.at/.test(s.src || s.getAttribute('data-goatcounter') || '')).length
                 })"""
             )
-            check("slots-hidden", "슬롯 3개(유료가이드·쿠팡 중간·하단) 모두 hidden · 내용 비어 있음",
-                  slot_state["paid"] and slot_state["mid"] and slot_state["bottom"] and slot_state["html"] == "",
+            mid_a = page.locator("#slot-coupang-mid a.slot-card")
+            bot_a = page.locator("#slot-coupang-banner a.slot-card")
+            check("slots-state", "유료가이드 hidden · 쿠팡 중간·하단 슬롯 visible",
+                  slot_state["paid"] and slot_state["paidHtml"] == "" and not slot_state["mid"] and not slot_state["bottom"],
                   str(slot_state)[:200])
+            check("slots-coupang-links", "쿠팡 슬롯 2종: ?subid=webtool · rel(noopener sponsored) · GoatCounter 클릭 ID",
+                  mid_a.get_attribute("href") == "https://link.coupang.com/a/jRMn8UjlVA?subid=webtool"
+                  and bot_a.get_attribute("href") == "https://link.coupang.com/a/jRMpXiOvx6?subid=webtool"
+                  and "noopener" in (mid_a.get_attribute("rel") or "") and "sponsored" in (mid_a.get_attribute("rel") or "")
+                  and "noopener" in (bot_a.get_attribute("rel") or "") and "sponsored" in (bot_a.get_attribute("rel") or "")
+                  and mid_a.get_attribute("data-goatcounter-click") == "coupang:simplified-vat-calc-mid"
+                  and bot_a.get_attribute("data-goatcounter-click") == "coupang:simplified-vat-calc-bottom")
+            check("slots-coupang-disclosure", "쿠팡 대가성 문구(공식) 두 슬롯 모두 노출",
+                  page.inner_text("#slot-coupang-mid").count(COUPANG_DISCLOSURE) == 1
+                  and page.inner_text("#slot-coupang-banner").count(COUPANG_DISCLOSURE) == 1)
             check("goatcounter-on", "GoatCounter 스크립트 1회 주입", slot_state["gcScripts"] == 1, slot_state["gcScripts"])
             cfg_eval = page.evaluate("() => window.SIMPLIFIED_VAT_CONFIG")
             check("config-runtime-slots",
-                  "런타임 config: goatcounter enabled=true·siteCode=koreansumilim / coupangMidBanner·coupangBanner·paidGuide enabled=false·url 빈 값",
+                  "런타임 config: goatcounter enabled=true / 쿠팡 2슬롯 enabled=true · ?subid=webtool / paidGuide enabled=false",
                   cfg_eval["analytics"]["goatcounter"]["enabled"] is True
                   and cfg_eval["analytics"]["goatcounter"]["siteCode"] == "koreansumilim"
-                  and cfg_eval["coupangMidBanner"]["enabled"] is False and cfg_eval["coupangMidBanner"]["url"] == ""
-                  and cfg_eval["coupangBanner"]["enabled"] is False and cfg_eval["coupangBanner"]["url"] == ""
+                  and cfg_eval["coupangMidBanner"]["enabled"] is True and cfg_eval["coupangMidBanner"]["url"] == "https://link.coupang.com/a/jRMn8UjlVA?subid=webtool"
+                  and cfg_eval["coupangBanner"]["enabled"] is True and cfg_eval["coupangBanner"]["url"] == "https://link.coupang.com/a/jRMpXiOvx6?subid=webtool"
                   and cfg_eval["paidGuide"]["enabled"] is False and cfg_eval["paidGuide"]["url"] == "")
             check("config-disclaimer-runtime", "런타임 고지문 일치", cfg_eval["disclaimer"] == DISCLAIMER)
 
@@ -818,8 +836,9 @@ def main():
             anchors = p3.evaluate("""() => Array.from(document.querySelectorAll('a[href^="http"]')).map(a => ({href:a.href, target:a.target, rel:a.rel}))""")
             bad_anchor = [a for a in anchors if a["target"] != "_blank" or "noopener" not in a["rel"]]
             check("anchors-safe", "모든 외부 앵커: target=_blank · rel에 noopener", not bad_anchor, str(bad_anchor[:2]))
-            check("anchors-no-sponsored", "슬롯 비활성 상태에서 sponsored/제휴 링크 없음",
-                  p3.locator("a[rel*='sponsored']").count() == 0 and p3.locator(".slot-card").count() == 0)
+            check("anchors-no-sponsored", "스폰서 링크는 쿠팡 슬롯 2개뿐 (?subid=webtool) · .slot-card 2개",
+                  p3.locator("a[rel*='sponsored']").count() == 2 and p3.locator(".slot-card").count() == 2
+                  and p3.locator(".slot-card[href*='?subid=webtool']").count() == 2)
             c3.close()
 
             browser.close()
